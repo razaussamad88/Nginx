@@ -1,0 +1,30 @@
+services:
+    api1:
+        build:
+            context: . # ✅ Use project root as context
+            dockerfile: ./WebApp/Dockerfile # ✅ Explicitly tell it where the Dockerfile is
+        container_name: api1
+
+    api2:
+        build:
+            context: .
+            dockerfile: ./WebApp/Dockerfile # ✅ Explicitly tell it where the Dockerfile is
+        container_name: api2
+
+    api3:
+        build:
+            context: .
+            dockerfile: ./WebApp/Dockerfile # ✅ Explicitly tell it where the Dockerfile is
+        container_name: api3
+
+    nginx:
+        image: nginx:alpine
+        container_name: nginx-load-balancer
+        ports:
+            - "8080:80"
+        volumes:
+            - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+        depends_on:
+            - api1
+            - api2
+            - api3
